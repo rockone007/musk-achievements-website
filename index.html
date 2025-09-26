@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elon Musk - Visionary Entrepreneur</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --text-color: #333;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f9f9f9;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        nav {
+            background-color: var(--dark-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 0;
+        }
+        
+        nav li {
+            padding: 1rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+        
+        nav a:hover {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+        
+        section {
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+        
+        h3 {
+            color: var(--secondary-color);
+            margin: 1.5rem 0 1rem;
+        }
+        
+        p {
+            margin-bottom: 1rem;
+        }
+        
+        .profile-img {
+            width: 250px;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid var(--light-color);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            margin: 0 auto 2rem;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+        
+        .profile-img:hover {
+            transform: scale(1.05);
+        }
+        
+        .company-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .company-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .company-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .company-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        
+        .company-info {
+            padding: 1.5rem;
+        }
+        
+        .company-info h3 {
+            margin-top: 0;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+        
+        .stat-card {
+            background-color: var(--light-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            width: 200px;
+            margin: 1rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .stat-card h3 {
+            font-size: 2rem;
+            margin: 0.5rem 0;
+            color: var(--accent-color);
+        }
+        
+        .stat-card:hover h3 {
+            color: white;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 2rem auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: var(--secondary-color);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            right: -12px;
+            background-color: white;
+            border: 4px solid var(--accent-color);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .left {
+            left: 0;
+        }
+        
+        .right {
+            left: 50%;
+        }
+        
+        .right::after {
+            left: -12px;
+        }
+        
+        .timeline-content {
+            padding: 20px 30px;
+            background-color: white;
+            position: relative;
+            border-radius: 6px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .timeline-content h3 {
+            margin-top: 0;
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        
+        @media screen and (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item::after {
+                left: 18px;
+            }
+            
+            .left::after, .right::after {
+                left: 18px;
+            }
+            
+            .right {
+                left: 0;
+            }
+            
+            .company-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        #net-worth-chart {
+            width: 100%;
+            height: 400px;
+            margin: 2rem 0;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            text-decoration: none;
+            margin-top: 1rem;
+            transition: var(--transition);
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Elon Musk</h1>
+            <p>Visionary Entrepreneur, Innovator, and Business Magnate</p>
+        </div>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="#biography">Biography</a></li>
+            <li><a href="#companies">Companies</a></li>
+            <li><a href="#achievements">Achievements</a></li>
+            <li><a href="#wealth">Net Worth</a></li>
+        </ul>
+    </nav>
+    
+    <div class="container">
+        <section id="biography">
+            <h2>Biography</h2>
+            <img src="https://media.wired.com/photos/68c499b858eb1c1a3271dc6d/16:9/w_2560%2Cc_limit/Elon-Space-main.jpg" alt="Elon Musk" class="profile-img">
+            
+            <p>Born on June 28, 1971, in Pretoria, South Africa, Elon Musk has become one of the most influential entrepreneurs of the 21st century. His mother, Maye Musk, is a Canadian-born model and dietitian, while his father, Errol Musk, is a South African electromechanical engineer.</p>
+            
+            <h3>Early Life and Education</h3>
+            <p>After his parents' divorce in 1980, Musk primarily lived with his father. He attended Waterkloof House Preparatory School and Pretoria Boys High School. In 1989, he moved to Canada to attend Queen's University in Kingston, Ontario. Two years later, he transferred to the University of Pennsylvania, where he earned bachelor's degrees in physics and economics in 1997. He briefly enrolled in a physics graduate program at Stanford University but left after a few days to pursue entrepreneurial ventures.</p>
+            
+            <h3>Early Entrepreneurial Ventures</h3>
+            <p>In 1995, Musk co-founded Zip2, a company that provided online city guides for newspapers. Compaq acquired Zip2 in 1999 for approximately $307 million. He then co-founded X.com, an online payment company, which later merged with Confinity to form PayPal. eBay acquired PayPal in 2002 for $1.5 billion.</p>
+            
+            <h3>Personal Life</h3>
+            <p>Musk has fathered at least 14 children. He was married to Canadian author Justine Wilson, with whom he had six children. Their first child, Nevada, died of sudden infant death syndrome at 10 weeks old. Musk has publicly stated that he has Asperger syndrome, which he revealed during his appearance on Saturday Night Live in 2021.</p>
+        </section>
+        
+        <section id="companies">
+            <h2>Companies</h2>
+            <div class="company-grid">
+                <div class="company-card">
+                    <img src="https://www.investopedia.com/thmb/SlfGFvsTjdvIyPHd23ygUPnRkqQ=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/elonmusk-9c4e28c7302545ca94343f08336fdbce.jpg" alt="Tesla">
+                    <div class="company-info">
+                        <h3>Tesla, Inc.</h3>
+                        <p>Founded in 2003, Tesla is a leading electric vehicle and clean energy company. Musk joined as chairman in 2004 and became CEO in 2008. Under his leadership, Tesla has expanded its product line to include electric cars, energy storage solutions, and solar products.</p>
+                        <a href="#" class="btn">Learn More</a>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <img src="https://media.wired.com/photos/5b91c334a3c1764356d9d226/3:2/w_2560%2Cc_limit/ElonMusk-506802672.jpg" alt="SpaceX">
+                    <div class="company-info">
+                        <h3>SpaceX</h3>
+                        <p>Established in 2002, SpaceX aims to reduce space transportation costs and enable the colonization of Mars. Musk serves as CEO and Chief Engineer. The company has developed reusable rockets like Falcon 9 and is working on the Starship system for interplanetary missions.</p>
+                        <a href="#" class="btn">Learn More</a>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <img src="https://assets1.cbsnewsstatic.com/hub/i/2023/12/28/6f57bfa9-5652-4142-bf76-2905cd0dd9cd/cbsn-fusion-ai-elon-musk-2023-biggest-tech-stories-thumbnail.jpg" alt="X (formerly Twitter)">
+                    <div class="company-info">
+                        <h3>X Corp. (formerly Twitter)</h3>
+                        <p>In October 2022, Musk acquired Twitter for $44 billion and rebranded it as X in 2023. In March 2025, his AI company, xAI, acquired X Corp. for $33 billion in an all-stock deal, integrating advanced AI capabilities with the social media platform.</p>
+                        <a href="#" class="btn">Learn More</a>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <img src="https://time.com/6294278/elon-musk-xai/" alt="xAI">
+                    <div class="company-info">
+                        <h3>xAI</h3>
+                        <p>Launched in 2023, xAI aims to understand the true nature of the universe through artificial intelligence. The company has integrated its AI models, such as Grok, with X Corp.'s platform to enhance user experiences.</p>
+                        <a href="#" class="btn">Learn More</a>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <img src="https://qz.com/cdn-cgi/image/width=1920,quality=85,format=auto/https://assets.qz.com/media/331423b12c7445264e9346deb167c3de.jpg" alt="Neuralink">
+                    <div class="company-info">
+                        <h3>Neuralink</h3>
+                        <p>Co-founded by Musk in 2016, Neuralink focuses on developing brain-machine interfaces to integrate the human brain with artificial intelligence. The company aims to treat neurological conditions and enhance human cognition.</p>
+                        <a href="#" class="btn">Learn More</a>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <img src="https://qz.com/cdn-cgi/image/width=1920,quality=85,format=auto/https://assets.qz.com/media/ec3bbc04ce05b4f68e7ecd18ddf8d523.jpg" alt="The Boring Company">
+                    <div class="company-info">
+                        <h3>The Boring Company</h3>
+                        <p>Founded in 2017, The Boring Company specializes in tunnel construction and infrastructure projects to alleviate urban traffic congestion. It has completed projects like the Las Vegas Convention Center Loop and is working on expansions in the area.</p>
+                        <a href="#" class="btn">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="achievements">
+            <h2>Key Achievements</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <h3>2002</h3>
+                        <p>Founded SpaceX with the goal of reducing space transportation costs and making space exploration more accessible.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <h3>2004</h3>
+                        <p>Joined Tesla as an early investor and became its CEO and product architect in 2008.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <h3>2008</h3>
+                        <p>SpaceX's Falcon 1 became the first privately developed liquid-fueled rocket to reach orbit.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <h3>2012</h3>
+                        <p>SpaceX's Dragon capsule became the first commercial spacecraft to dock with the International Space Station.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <h3>2016</h3>
+                        <p>Co-founded Neuralink, a neurotechnology company focused on developing brain-machine interfaces.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <h3>2017</h3>
+                        <p>Founded The Boring Company, which aims to alleviate urban congestion through the construction of underground transportation systems.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <h3>2021</h3>
+                        <p>Tesla's market capitalization surpassed $1 trillion, reflecting its dominant position in the electric vehicle market. Musk was named Time magazine's Person of the Year.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <h3>2022</h3>
+                        <p>Acquired Twitter for $44 billion, later rebranding it as X in 2023.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <h3>2023</h3>
+                        <p>Launched xAI, an artificial intelligence company focused on understanding the true nature of the universe.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <h3>Recognition and Awards</h3>
+            <p>Throughout his career, Musk has received numerous accolades, including being named Time magazine's Person of the Year in 2021 and being elected a Fellow of the Royal Society in 2018.</p>
+            
+            <h3>Philanthropy</h3>
+            <p>Musk is the president of the Musk Foundation, established in 2001, which focuses on promoting renewable energy, space exploration, pediatric research, science and engineering education, and the development of safe artificial intelligence. By the end of 2022, the foundation had assets of $5 billion, with significant contributions directed toward these causes.</p>
+        </section>
+        
+        <section id="wealth">
+            <h2>Net Worth</h2>
+            <div class="stats">
+                <div class="stat-card">
+                    <p>Current Net Worth</p>
+                    <h3>$384B</h3>
+                    <p>Bloomberg Billionaires Index</p>
+                </div>
+                
+                <div class="stat-card">
+                    <p>Forbes Estimate</p>
+                    <h3>$480.2B</h3>
+                    <p>Forbes Billionaires List</p>
+                </div>
+                
+                <div class="stat-card">
+                    <p>Tesla Ownership</p>
+                    <h3>12%</h3>
+                    <p>Excluding options</p>
+                </div>
+                
+                <div class="stat-card">
+                    <p>SpaceX Stake</p>
+                    <h3>42%</h3>
+                    <p>Valued at $350B (Dec 2024)</p>
+                </div>
+            </div>
+            
+            <p>As of September 2025, Elon Musk's net worth is estimated to be between $384 billion and $480.2 billion, according to the Bloomberg Billionaires Index and Forbes, respectively. This substantial wealth primarily stems from his significant ownership stakes in Tesla and SpaceX.</p>
+            
+            <p>In August 2025, Tesla approved a new share award for Musk worth approximately $29 billion, aiming to secure his leadership during the company's transition to developing robotaxis and humanoid robots. Furthermore, Tesla has proposed a performance-based pay package that could potentially make Musk the world's first trillionaire, contingent on achieving ambitious goals such as increasing Tesla's market value to $8.5 trillion.</p>
+            
+            <canvas id="net-worth-chart"></canvas>
+        </section>
+    </div>
+    
+    <footer>
+        <p>&copy; 2025 Elon Musk Fan Page | Created for GitHub Pages</p>
+    </footer>
+    
+    <script>
+        // Chart for Net Worth
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctx = document.getElementById('net-worth-chart').getContext('2d');
+            
+            // Create gradient for chart
+            const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+            gradient.addColorStop(0, 'rgba(52, 152, 219, 0.8)');
+            gradient.addColorStop(1, 'rgba(52, 152, 219, 0.1)');
+            
+            const chart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['2020', '2021', '2022', '2023', '2024', '2025'],
+                    datasets: [{
+                        label: 'Net Worth (Billions USD)',
+                        data: [75, 185, 219, 258, 320, 384],
+                        backgroundColor: gradient,
+                        borderColor: '#3498db',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#3498db',
+                        pointRadius: 6,
+                        tension: 0.3,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.05)'
+                            },
+                            ticks: {
+                                callback: function(value) {
+                                    return '$' + value + 'B';
+                                }
+                            }
+                        },
+                        x: {
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.05)'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return '$' + context.parsed.y + ' Billion';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+        
+        // Smooth scrolling for navigation
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 70,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</body>
+</html>
